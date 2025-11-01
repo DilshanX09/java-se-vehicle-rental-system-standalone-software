@@ -1,0 +1,11 @@
+/nbproject/private/
+/build/
+/images
+/Reports
+/dist/
+/System.log
+*.jar
+*.war
+*.zip
+*.rar
+*.log
