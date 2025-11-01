@@ -1,4 +1,4 @@
-# Java SE - Vehicle Rental Management System ( Standalone Application )
+**Java SE - Vehicle Rental Management System ( Standalone Application )**
 
 <img width="100" height="100" alt="Logo" src="https://github.com/user-attachments/assets/30090ef2-2950-4c93-bc5d-0f85bb3804d3" />
 
