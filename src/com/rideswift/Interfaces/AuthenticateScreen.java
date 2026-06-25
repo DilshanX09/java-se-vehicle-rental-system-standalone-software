@@ -11,68 +11,73 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import raven.toast.Notifications;
 
-public class AuthenticateScreen extends javax.swing.JFrame {
+public class AuthenticateScreen extends javax.swing.JFrame
+{
 
-    public AuthenticateScreen() {
+    public AuthenticateScreen()
+    {
         initComponents();
         init();
     }
 
-    private void init() {
+    private void init()
+    {
         AppIconUtil.applyIcon(this);
         logoLabel.setIcon(new FlatSVGIcon("com/rideswift/Resources/Images/Logo.svg", 70, 50));
         loginBtn.putClientProperty(FlatClientProperties.STYLE, "arc:50");
     }
 
-    private void authenticate() {
-
+    private void authenticate()
+    {
         String username = this.username.getText();
         String password = String.valueOf(this.password.getPassword());
 
-        if (!Validator.isUsernameValid(username) || !Validator.isPasswordValid(password)) {
+        if (!Validator.isUsernameValid(username))
+        {
+            showError("Username format is incorrect or empty");
+            return;
+        }
+        if (!Validator.isPasswordValid(password))
+        {
+            showError("Password format is incorrect or empty");
             return;
         }
 
-        try {
+        try
+        {
+            ResultSet result = Database.executeQuery("SELECT * FROM `admin` "
+                    + "WHERE `admin_username` = '" + username + "' AND `admin_password` = '" + password + "'");
 
-            ResultSet result = Database.executeQuery("SELECT * FROM `admin`"
-                    + " WHERE `admin_username` = '" + username + "' AND `admin_password` = '" + password + "'");
-
-            if (result.next()) {
-                if (result.getString("admin_status").equalsIgnoreCase("Active")) {
-                    Notifications.getInstance().show(
-                            Notifications.Type.SUCCESS,
-                            Notifications.Location.TOP_CENTER,
-                            3000,
-                            "Authenticate is success");
-
+            if (result.next())
+            {
+                if (result.getString("admin_status").equalsIgnoreCase("Active"))
+                {
+                    showSuccess("Authenticate is success");
                     new MainScreen(result).setVisible(true);
-                    AuthenticateScreen.this.dispose();
-
-                } else {
-                    Notifications.getInstance().show(
-                            Notifications.Type.ERROR,
-                            Notifications.Location.TOP_CENTER,
-                            3000,
-                            "Admin is currenlty Blocked!");
+                    this.dispose();
+                } else
+                {
+                    showError("Admin is currently Blocked!");
                 }
-            } else {
-                Notifications.getInstance().show(
-                        Notifications.Type.ERROR,
-                        Notifications.Location.TOP_CENTER,
-                        3000,
-                        "Cradential is incorrect!");
+            } else
+            {
+                showError("Credential is incorrect!");
             }
-        } catch (SQLException e) {
-            Notifications.getInstance().show(
-                    Notifications.Type.ERROR,
-                    Notifications.Location.TOP_CENTER,
-                    3000,
-                    "Somting wen't wrong.. Please try again...");
-
-            Loggers.logger.severe("Authentication error occurred for user");
-            Loggers.logger.log(Level.SEVERE, "SQL Exception occurred:", e.toString());
+        } catch (SQLException e)
+        {
+            showError("Something went wrong. Please try again.");
+            Loggers.logger.log(Level.SEVERE, "Authentication error: ", e);
         }
+    }
+
+    private void showError(String message)
+    {
+        Notifications.getInstance().show(Notifications.Type.ERROR, Notifications.Location.TOP_CENTER, 3000, message);
+    }
+
+    private void showSuccess(String message)
+    {
+        Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, 3000, message);
     }
 
     @SuppressWarnings("unchecked")
@@ -226,9 +231,11 @@ public class AuthenticateScreen extends javax.swing.JFrame {
     }//GEN-LAST:event_loginBtnActionPerformed
 
     private void passwordShowCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordShowCheckBoxActionPerformed
-        if (passwordShowCheckBox.isSelected()) {
+        if (passwordShowCheckBox.isSelected())
+        {
             password.setEchoChar((char) 0);
-        } else {
+        } else
+        {
             password.setEchoChar('*');
         }
     }//GEN-LAST:event_passwordShowCheckBoxActionPerformed
