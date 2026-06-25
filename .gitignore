@@ -9,3 +9,9 @@
 *.zip
 *.rar
 *.log
+
+/src/com/rideswift/Connection
+src/com/rideswift/Connection/Database.java
+src/com/rideswift/Connection/Database.java
+src/com/rideswift/Connection/Database.java
+src/com/rideswift/Connection/Database.java
